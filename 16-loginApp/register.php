@@ -1,3 +1,14 @@
+<?php
+include 'db.php';
+
+$error = '';
+
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $username = mysqli_real_escape_string($con, $_POST['username']);
+
+}
+
+?>
 <!-- Include Header -->
 <!DOCTYPE html>
 <html lang="en">

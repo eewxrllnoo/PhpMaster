@@ -18,8 +18,12 @@ include "db.php";
     <body>
         <h2>Welcome to the home page</h2>
 
-        <p>
+         <p>
             <a href="register.php">Register</a>
+        </p>
+
+        <p>
+            <a href="login.php">Login App</a>
         </p>
 
     </body>
