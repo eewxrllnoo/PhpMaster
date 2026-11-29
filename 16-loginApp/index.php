@@ -14,12 +14,14 @@ include "db.php";
 </head>
 
 <body>
-    <h2>Welcome to the home page</h2>
 
-    <p>
-        <a href="login.php">Login</a>
-    </p>
+    <body>
+        <h2>Welcome to the home page</h2>
 
-</body>
+        <p>
+            <a href="register.php">Register</a>
+        </p>
+
+    </body>
 
 </html>
