@@ -1,19 +1,49 @@
 <?php
+
 include 'db.php';
 
 $error = " ";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Look closely: $con, not $conn
     $username = mysqli_real_escape_string($conn, $_POST['username'] ?? '');
     $email = mysqli_real_escape_string($conn, $_POST['email'] ?? '');
     $password = mysqli_real_escape_string($conn, $_POST['password'] ?? '');
     $confirm_password = mysqli_real_escape_string($conn, $_POST['confirm_password'] ?? '');
+
+   // Check if the password and confirm match
+    if($password !== $confirm_password){
+        $error =  "Password do not match";
+    } else {
+
+        // check ig username already exists
+        if(user_exists($conn, $username)){
+            $error = "Username already exists, Please choose another";
+        } else {
+
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            $sql = "INSERT INTO users (username, password, email) VALUES ('$username', '$passwordHash', '$email')";
+
+            if(mysqli_query($conn, $sql)){
+                $_SESSION['logged_in'] = true;
+                $_SESSION['username'] = $username;
+                redirect("admin.php");
+                exit;
+            }else {
+                $error =  "SOMETHING HAPPENED not data inserted, error: " . mysqli_error($conn);
+            };
+
+        }
+
+    }
 }
 
 ?>
 <!-- Include Header -->
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <li>
                 <a href="index.html">Home</a>
             </li>
-    
+
             <!-- When the user is logged in -->
             <li>
                 <a href="admin.html">Admin</a>
@@ -35,7 +65,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <li>
                 <a href="logout.html">Logout</a>
             </li>
-    
+
             <!-- When the user is not logged in -->
             <li>
                 <a href="register.html">Register</a>
@@ -45,35 +75,36 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             </li>
         </ul>
     </nav>
-    
-<div class="container">
-    <div class="form-container">
-        <form method="POST" action="">
-            <h2>Create your Account</h2>
 
-            <!-- Error message placeholder -->
-            <p style="color:red">
-                <!-- Error message goes here -->
-            </p>
+    <div class="container">
+        <div class="form-container">
+            <form method="POST" action="">
+                <h2>Create your Account</h2>
 
-            <label for="username">Username:</label>
-            <input placeholder="Enter your username" type="text" name="username" required>
+                <!-- Error message placeholder -->
+                <p style="color:red">
+                    <!-- Error message goes here -->
+                </p>
 
-            <label for="email">Email:</label>
-            <input placeholder="Enter your email" type="email" name="email" required>
+                <label for="username">Username:</label>
+                <input placeholder="Enter your username" type="text" name="username" required>
 
-            <label for="password">Password:</label>
-            <input placeholder="Enter your password" type="password" name="password" required>
+                <label for="email">Email:</label>
+                <input placeholder="Enter your email" type="email" name="email" required>
 
-            <label for="confirm_password">Confirm Password:</label>
-            <input placeholder="Confirm your password" type="password" name="confirm_password" required>
+                <label for="password">Password:</label>
+                <input placeholder="Enter your password" type="password" name="password" required>
 
-            <input type="submit" value="Register">
-        </form>
+                <label for="confirm_password">Confirm Password:</label>
+                <input placeholder="Confirm your password" type="password" name="confirm_password" required>
+
+                <input type="submit" value="Register">
+            </form>
+        </div>
     </div>
-</div>
-    
+
 </body>
+
 </html>
 
 <!-- Include Footer -->
