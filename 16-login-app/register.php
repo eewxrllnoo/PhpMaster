@@ -2,6 +2,10 @@
 include "partials/header.php";
 include "partials/navigation.php";
 
+ini_set(option: 'display_errors', value: 1);
+ini_set(option: 'display_startup_errors', value: 1);
+error_reporting(error_level: E_ALL);
+
 if(is_user_logged_in()){
     header("Location: admin.php");
     exit;
